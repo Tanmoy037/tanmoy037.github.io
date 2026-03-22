@@ -556,7 +556,7 @@ section {
 
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
 }
 
@@ -991,6 +991,71 @@ section {
 .cert-badge-link i {
     font-size: 1.5rem;
     color: #3b82f6;
+}
+
+/* Education Section */
+.education {
+    background: #f8fafc;
+}
+
+.education-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.education-card {
+    display: flex;
+    gap: 2rem;
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+    align-items: flex-start;
+}
+
+.education-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    border-color: #3b82f6;
+}
+
+.education-icon {
+    font-size: 3rem;
+    color: #3b82f6;
+    flex-shrink: 0;
+}
+
+.education-details h3 {
+    font-size: 1.4rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.institution {
+    color: #64748b;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.edu-duration {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.edu-score {
+    color: #1e293b;
+    font-size: 1.1rem;
+}
+
+.edu-score strong {
+    color: #3b82f6;
+    font-weight: 700;
 }
 
 /* Contact Section */
