@@ -54,5 +54,5 @@ node_modules/
 *.tmp
 *.temp
 
-# Keep profile photo
-!tanmoy-photo.jpg 
+# Local editor/agent tooling
+.claude/
