@@ -36,8 +36,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="script.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -92,6 +92,7 @@
           <li><a href="#systems" data-nav="systems">Systems</a></li>
           <li><a href="#writing" data-nav="writing">Writing</a></li>
           <li><a href="#about" data-nav="about">About</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
         </ul>
         <ul class="nav-social">
           <li><a href="https://www.linkedin.com/in/tanmoy-santra/" target="_blank" rel="me noopener">LinkedIn<span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -101,20 +102,18 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Tanmoy Santra</h1>
-          <p class="hero-role">Senior Software Engineer</p>
-          <p class="hero-disciplines">SRE&nbsp;<span aria-hidden="true">·</span> Distributed&nbsp;Systems&nbsp;<span aria-hidden="true">·</span> Cloud&nbsp;Infrastructure</p>
-          <p class="hero-statement">I build scalable production systems and solve complex problems across infrastructure, distributed systems, reliability, and cloud architecture.</p>
+          <p class="hero-role">Tanmoy Santra <span aria-hidden="true">/</span> Senior Software Engineer</p>
+          <h1 id="hero-title">Building systems that hold up in production.</h1>
+          <p class="hero-statement">At Synup, I work on how AWS and Kubernetes systems scale, how we diagnose incidents, and how we make changes without downtime.</p>
           <ul class="hero-actions">
-            <li><a class="button button--primary" href="https://www.linkedin.com/in/tanmoy-santra/" target="_blank" rel="me noopener">LinkedIn<span class="arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="button" href="https://github.com/Tanmoy037" target="_blank" rel="me noopener">GitHub<span class="arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="button" href="#writing">Writing<span class="arrow arrow--down" aria-hidden="true">↓</span></a></li>
+            <li><a class="button button--primary" href="#highlights">Explore my work<span class="arrow arrow--down" aria-hidden="true">↓</span></a></li>
+            <li><a class="button" href="#contact">Get in touch<span class="arrow arrow--down" aria-hidden="true">↓</span></a></li>
           </ul>
         </div>
 
@@ -162,9 +161,36 @@
       </div>
     </section>
 
+    <section class="highlights container" id="highlights" aria-labelledby="highlights-title">
+      <header class="highlights-head">
+        <p class="eyebrow">Start here</p>
+        <h2 id="highlights-title">Engineering in practice</h2>
+      </header>
+      <div class="highlight-grid">
+        <article class="highlight">
+          <p class="highlight-kind">01 / Case study</p>
+          <h3>From alert to root cause</h3>
+          <p>A read-only SRE agent gathers evidence across the production stack and leaves the fix to the on-call engineer.</p>
+          <a href="#systems">Explore the architecture<span class="arrow arrow--down" aria-hidden="true">↓</span></a>
+        </article>
+        <article class="highlight">
+          <p class="highlight-kind">02 / Field notes</p>
+          <h3>PostgreSQL 12 → 18 without downtime</h3>
+          <p>How we upgraded an AWS RDS database with hundreds of gigabytes of live data.</p>
+          <a href="https://medium.com/@tanmoysantra67/zero-downtime-postgresql-migration-on-aws-rds-4cec93b0acf0">Read the migration write-up<span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="highlight">
+          <p class="highlight-kind">03 / Open source</p>
+          <h3>Tiny Reliable Service</h3>
+          <p>A runnable Go and Docker Compose demo of health checks, crash recovery, and rolling updates.</p>
+          <a href="https://github.com/Tanmoy037/tiny-reliable-service">View the code on GitHub<span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
     <!-- 01 · What I work on -->
     <section class="section" id="focus" aria-labelledby="focus-title">
-      <div class="container section-grid" data-reveal>
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">01</p>
           <h2 id="focus-title">What I work on</h2>
@@ -208,7 +234,7 @@
 
     <!-- 02 · Selected work -->
     <section class="section" id="work" aria-labelledby="work-title" data-nav-section="work">
-      <div class="container section-grid" data-reveal>
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">02</p>
           <h2 id="work-title">Selected work</h2>
@@ -297,13 +323,13 @@
     <!-- 03 · Systems: AI SRE case study -->
     <section class="section section--feature" id="systems" aria-labelledby="systems-title" data-nav-section="systems">
       <div class="container">
-        <header class="feature-head" data-reveal>
+        <header class="feature-head">
           <p class="section-index">03 <span class="section-index-note">Case study · Synup</span></p>
           <h2 id="systems-title">AI-powered SRE incident investigation</h2>
           <p class="feature-sub">From alert to root cause across the entire production stack.</p>
         </header>
 
-        <div class="section-grid section-grid--flush" data-reveal>
+        <div class="section-grid section-grid--flush">
           <aside class="section-head" aria-label="Project summary">
             <dl class="spec">
               <div><dt>Role</dt><dd>Architected and built</dd></div>
@@ -316,7 +342,7 @@
           </aside>
           <div class="section-body">
             <div class="prose">
-              <p class="lede">Production incidents are often slow to resolve not because the fix is difficult, but because engineers first have to gather context across many systems: which service this is, where it runs, what it depends on, and where its logs go.</p>
+              <p class="lede">The slow part of many incidents is gathering context. Before you can fix anything, you need to know which service is failing, where it runs, what it depends on, and where to find its logs.</p>
               <p>That context usually exists — in consoles, dashboards, repositories, and a few people’s heads — but not anywhere you can query at 2&nbsp;AM. The goal was never to resolve incidents automatically. It was to shorten the diagnosis phase, so the on-call engineer starts from a likely root cause and the evidence behind it instead of from “what is this service?”</p>
               <p>The agent was built to investigate those systems directly. It doesn’t just chat with logs: it reasons across the relationships between infrastructure, workloads, services, databases, message brokers, configuration, and code.</p>
             </div>
@@ -339,7 +365,7 @@
         </div>
 
         <!-- Architecture diagram -->
-        <figure class="arch" aria-labelledby="arch-caption" data-reveal>
+        <figure class="arch" aria-labelledby="arch-caption">
           <div class="arch-canvas" data-arch>
             <div class="arch-alert">
               <button class="node node--center" type="button" data-node="alert" aria-controls="arch-detail" aria-pressed="false">
@@ -498,11 +524,11 @@
             </article>
           </div>
 
-          <figcaption id="arch-caption">fig. 2 — Investigation architecture. Everything below the dashed line is read-only. Hover over or select a component for detail.</figcaption>
+          <figcaption id="arch-caption">fig. 2 — Investigation architecture. Everything below the dashed line is read-only. Select a component for detail.</figcaption>
         </figure>
 
         <!-- Example investigation -->
-        <div class="section-grid section-grid--sub" data-reveal>
+        <div class="section-grid section-grid--sub">
           <header class="section-head">
             <h3 class="sub-title">An investigation, step by step</h3>
             <p class="sub-note">A real investigation, generalized. Each check is chosen from what the previous one returned.</p>
@@ -583,7 +609,7 @@
         </div>
 
         <!-- Memory -->
-        <div class="section-grid section-grid--sub" data-reveal>
+        <div class="section-grid section-grid--sub">
           <header class="section-head">
             <h3 class="sub-title">Memory: investigations that get shorter</h3>
           </header>
@@ -604,7 +630,7 @@ Check shard count before resizing the cluster.
         </div>
 
         <!-- Guardrails -->
-        <div class="section-grid section-grid--sub" data-reveal>
+        <div class="section-grid section-grid--sub">
           <header class="section-head">
             <h3 class="sub-title">Guardrails</h3>
           </header>
@@ -638,7 +664,7 @@ Check shard count before resizing the cluster.
         </div>
 
         <!-- Wiring -->
-        <div class="section-grid section-grid--sub" data-reveal>
+        <div class="section-grid section-grid--sub">
           <header class="section-head">
             <h3 class="sub-title">How it’s wired</h3>
           </header>
@@ -663,7 +689,7 @@ Check shard count before resizing the cluster.
 
     <!-- 04 · Experience -->
     <section class="section" id="experience" aria-labelledby="experience-title" data-nav-section="work">
-      <div class="container section-grid" data-reveal>
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">04</p>
           <h2 id="experience-title">Experience</h2>
@@ -713,7 +739,7 @@ Check shard count before resizing the cluster.
 
     <!-- 05 · Expertise -->
     <section class="section" id="expertise" aria-labelledby="expertise-title" data-nav-section="work">
-      <div class="container section-grid" data-reveal>
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">05</p>
           <h2 id="expertise-title">Expertise</h2>
@@ -763,7 +789,7 @@ Check shard count before resizing the cluster.
 
     <!-- 06 · Writing -->
     <section class="section" id="writing" aria-labelledby="writing-title" data-nav-section="writing">
-      <div class="container section-grid" data-reveal>
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">06</p>
           <h2 id="writing-title">Writing</h2>
@@ -850,7 +876,7 @@ Check shard count before resizing the cluster.
 
     <!-- 07 · Projects -->
     <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container section-grid" data-reveal>
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">07</p>
           <h2 id="projects-title">Projects</h2>
@@ -887,7 +913,7 @@ Check shard count before resizing the cluster.
 
     <!-- 08 · About -->
     <section class="section" id="about" aria-labelledby="about-title" data-nav-section="about">
-      <div class="container section-grid" data-reveal>
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">08</p>
           <h2 id="about-title">About</h2>
@@ -936,8 +962,8 @@ Check shard count before resizing the cluster.
     </section>
 
     <!-- 09 · Contact -->
-    <section class="section section--contact" id="contact" aria-labelledby="contact-title" data-nav-section="about">
-      <div class="container section-grid" data-reveal>
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title" data-nav-section="contact">
+      <div class="container section-grid">
         <header class="section-head">
           <p class="section-index">09</p>
           <h2 id="contact-title">Contact</h2>

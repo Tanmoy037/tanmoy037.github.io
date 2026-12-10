@@ -1,10 +1,9 @@
 /*
  * Progressive enhancement only — every section reads fine without this file.
  * Handles: header rule on scroll, mobile menu, current-section nav state,
- * a one-time reveal, and the architecture diagram's detail panel.
+ * and the architecture diagram's detail panel.
  */
 (() => {
-  const root = document.documentElement;
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('site-nav');
@@ -34,7 +33,18 @@
       setMenu(toggle.getAttribute('aria-expanded') !== 'true');
     });
     nav.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setMenu(false);
+      const link = event.target.closest('a');
+      if (!link || toggle.getAttribute('aria-expanded') !== 'true') return;
+      setMenu(false);
+      if (link.hash && link.getAttribute('href').startsWith('#')) {
+        const section = document.getElementById(link.hash.slice(1));
+        if (section) {
+          section.setAttribute('tabindex', '-1');
+          section.focus({ preventScroll: true });
+        }
+      } else {
+        toggle.focus();
+      }
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && header.classList.contains('is-open')) {
@@ -51,7 +61,12 @@
   const navLinks = [...document.querySelectorAll('.nav-links a[data-nav]')];
   if (navLinks.length && hasIO) {
     const setCurrent = (key) => {
-      navLinks.forEach((link) => link.classList.toggle('is-current', link.dataset.nav === key));
+      navLinks.forEach((link) => {
+        const active = link.dataset.nav === key;
+        link.classList.toggle('is-current', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
     };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -61,22 +76,7 @@
     document.querySelectorAll('main > section').forEach((section) => observer.observe(section));
   }
 
-  /* Gentle one-time reveal, skipped entirely for reduced motion. */
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (hasIO && !reduceMotion) {
-    const items = document.querySelectorAll('[data-reveal]');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
-    root.classList.add('reveal-ready');
-    items.forEach((item) => observer.observe(item));
-  }
-
-  /* Architecture diagram: hover, focus, or tap a component to see its detail. */
+  /* Architecture diagram: activate a component to see its detail. */
   const arch = document.querySelector('[data-arch]');
   if (arch) {
     const nodes = [...arch.querySelectorAll('[data-node]')];
@@ -104,10 +104,6 @@
     nodes.forEach((node) => {
       const id = node.dataset.node;
       node.addEventListener('click', () => select(id));
-      node.addEventListener('focus', () => select(id));
-      node.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') select(id);
-      });
     });
 
     select('agent');
