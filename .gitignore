@@ -53,6 +53,3 @@ node_modules/
 # Temporary files
 *.tmp
 *.temp
-
-# Local editor/agent tooling
-.claude/

@@ -1,7 +1,6 @@
 /*
- * Progressive enhancement only — every section reads fine without this file.
- * Handles: header rule on scroll, mobile menu, current-section nav state,
- * and the architecture diagram's detail panel.
+ * Progressive enhancement only. Every section reads fine without this file.
+ * Handles: header rule on scroll, mobile menu, and current-section nav state.
  */
 (() => {
   const header = document.querySelector('.site-header');
@@ -74,38 +73,5 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main > section').forEach((section) => observer.observe(section));
-  }
-
-  /* Architecture diagram: activate a component to see its detail. */
-  const arch = document.querySelector('[data-arch]');
-  if (arch) {
-    const nodes = [...arch.querySelectorAll('[data-node]')];
-    const notes = [...document.querySelectorAll('[data-note]')];
-    const systems = new Set(['aws', 'kubernetes', 'logs', 'data', 'hosts', 'code']);
-    let current = null;
-
-    const select = (id) => {
-      if (id === current) return;
-      current = id;
-      nodes.forEach((node) => {
-        const active = node.dataset.node === id;
-        node.classList.toggle('is-active', active);
-        node.setAttribute('aria-pressed', String(active));
-        const column = node.closest('.arch-systems > li');
-        if (column) column.classList.toggle('is-active', active);
-      });
-      notes.forEach((note) => {
-        note.hidden = note.dataset.note !== id;
-      });
-      arch.dataset.active = id;
-      arch.classList.toggle('has-system', systems.has(id));
-    };
-
-    nodes.forEach((node) => {
-      const id = node.dataset.node;
-      node.addEventListener('click', () => select(id));
-    });
-
-    select('agent');
   }
 })();

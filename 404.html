@@ -3,23 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found — Tanmoy Santra</title>
+  <title>Page not found · Tanmoy Santra</title>
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=3">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="/">Tanmoy Santra</a>
+      <a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true"></span>Tanmoy Santra</a>
     </div>
   </header>
   <main class="container not-found">
-    <p class="section-index">404</p>
+    <p class="sec-idx">404</p>
     <h1>Page not found</h1>
-    <p class="hero-statement">There’s nothing at this address. It may have moved when the site was rebuilt.</p>
-    <p class="hero-actions"><a class="button" href="/">Back to the home page<span class="arrow" aria-hidden="true">→</span></a></p>
+    <p>There’s nothing at this address. It may have moved when the site was rebuilt.</p>
+    <ul class="cta">
+      <li><a class="button button--primary" href="/">Back to the home page<span class="arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="button" href="/resume.pdf" download="Tanmoy-Santra-Resume.pdf">Download resume<span class="button-kind">PDF</span></a></li>
+    </ul>
   </main>
 </body>
 </html>
