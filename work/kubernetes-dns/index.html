@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The lookup behind the timeout | Tanmoy Santra</title>
+    <meta
+      name="description"
+      content="Healthy pods, intermittent failures, and a DNS hypothesis we could test on a single node pool."
+    />
+    <link
+      rel="canonical"
+      href="https://tanmoy037.github.io/work/kubernetes-dns/"
+    />
+    <meta name="theme-color" content="#151a1b" />
+    <meta
+      property="og:title"
+      content="The lookup behind the timeout | Tanmoy Santra"
+    />
+    <meta
+      property="og:description"
+      content="Healthy pods, intermittent failures, and a DNS hypothesis we could test on a single node pool."
+    />
+    <meta
+      property="og:url"
+      content="https://tanmoy037.github.io/work/kubernetes-dns/"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:image"
+      content="https://tanmoy037.github.io/og-image.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/assets/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/styles.css?v=6" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "The lookup behind the timeout | Tanmoy Santra",
+        "author": {
+          "@type": "Person",
+          "name": "Tanmoy Santra",
+          "url": "https://tanmoy037.github.io"
+        },
+        "url": "https://tanmoy037.github.io/work/kubernetes-dns/"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top" id="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          Tanmoy Santra</a
+        >
+        <nav aria-label="Primary">
+          <a href="/#work">Work</a><a href="/#experience">Experience</a
+          ><a href="/#writing">Writing</a
+          ><a class="resume-link" href="/resume.pdf"
+            >Résumé <small>PDF</small></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="case-hero">
+        <div class="reading">
+          <a class="back" href="/#work">All case studies</a>
+          <p class="eyebrow">Incident investigation</p>
+          <h1>The lookup behind the timeout<span>.</span></h1>
+          <p>
+            Healthy pods, intermittent failures, and a DNS hypothesis we could
+            test on a single node pool.
+          </p>
+          <span class="byline"
+            >Tanmoy Santra &nbsp; / &nbsp; Kubernetes · CoreDNS</span
+          >
+        </div>
+      </div>
+      <div class="reading">
+        <div class="case-body">
+          <section>
+            <h2>Why was a healthy service unreachable?</h2>
+            <p>
+              Every service endpoint was ready, yet callers intermittently
+              failed to connect. The underlying error, <code>EAI_AGAIN</code>,
+              placed the failure before the connection. The caller was still
+              waiting for an IP address.
+            </p>
+            <p>
+              Tracing a lookup showed that the pod resolver tried several search
+              suffixes before asking for the correct service name. Each failed
+              attempt added DNS traffic. Lowering <code>ndots</code> from five
+              to two let it try the full service name first while preserving the
+              search path for short names.
+            </p>
+          </section>
+          <section>
+            <h2>Testing the resolver change</h2>
+            <p>
+              We checked the hostnames used by the applications, then compared
+              the same service lookup on the same node pool. Each configuration
+              completed all 400 trials.
+            </p>
+            <table>
+              <caption>
+                Lookup latency in the controlled canary
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col"><code>ndots:5</code></th>
+                  <th scope="col"><code>ndots:2</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Mean</th>
+                  <td>3.965 ms</td>
+                  <td>0.883 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">Median</th>
+                  <td>3.55 ms</td>
+                  <td>0.73 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">99th percentile</th>
+                  <td>11.81 ms</td>
+                  <td>5.31 ms</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Across the cluster, two readings 90 minutes apart showed NXDOMAIN
+              replies fall from 1,628 to 1,512 per second after the rollout.
+            </p>
+          </section>
+          <aside class="case-aside">
+            <h2>What the next alert told us</h2>
+            <p>
+              The original call path recovered. A different path still produced
+              intermittent lookups that failed even with the new setting. We had
+              removed a source of unnecessary DNS traffic. The remaining
+              failures led us to investigate CoreDNS capacity and placement.
+            </p>
+          </aside>
+          <p class="case-source">
+            <a
+              href="https://medium.com/@tanmoysantra67/72-of-our-kubernetes-dns-traffic-was-garbage-we-only-noticed-when-production-started-failing-6cb13a2659cb"
+              >Read my DNS investigation and measurements</a
+            >
+          </p>
+        </div>
+        <aside class="next">
+          <p class="eyebrow">Next case study</p>
+          <a href="/work/incident-investigator/"
+            >An investigator for the on-call engineer</a
+          >
+        </aside>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact-inner">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Get in touch.</h2>
+            <a class="email" href="mailto:tanmoysantra67@gmail.com"
+              >tanmoysantra67@gmail.com</a
+            >
+          </div>
+          <div class="social">
+            <a href="https://www.linkedin.com/in/tanmoy-santra/">LinkedIn</a
+            ><a href="https://github.com/Tanmoy037">GitHub</a
+            ><a href="https://x.com/Tanmoy_d_Rocker">X / Twitter</a
+            ><a href="/resume.pdf">Résumé (PDF)</a>
+          </div>
+        </div>
+        <div class="end">
+          <span>Tanmoy Santra · Bengaluru, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

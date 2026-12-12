@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A live PostgreSQL cutover | Tanmoy Santra</title>
+    <meta
+      name="description"
+      content="Keeping a second database current while the original continued taking writes."
+    />
+    <link
+      rel="canonical"
+      href="https://tanmoy037.github.io/work/postgresql-cutover/"
+    />
+    <meta name="theme-color" content="#151a1b" />
+    <meta
+      property="og:title"
+      content="A live PostgreSQL cutover | Tanmoy Santra"
+    />
+    <meta
+      property="og:description"
+      content="Keeping a second database current while the original continued taking writes."
+    />
+    <meta
+      property="og:url"
+      content="https://tanmoy037.github.io/work/postgresql-cutover/"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:image"
+      content="https://tanmoy037.github.io/og-image.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/assets/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/styles.css?v=6" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "A live PostgreSQL cutover | Tanmoy Santra",
+        "author": {
+          "@type": "Person",
+          "name": "Tanmoy Santra",
+          "url": "https://tanmoy037.github.io"
+        },
+        "url": "https://tanmoy037.github.io/work/postgresql-cutover/"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top" id="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          Tanmoy Santra</a
+        >
+        <nav aria-label="Primary">
+          <a href="/#work">Work</a><a href="/#experience">Experience</a
+          ><a href="/#writing">Writing</a
+          ><a class="resume-link" href="/resume.pdf"
+            >Résumé <small>PDF</small></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="case-hero">
+        <div class="reading">
+          <a class="back" href="/#work">All case studies</a>
+          <p class="eyebrow">Database engineering</p>
+          <h1>A live PostgreSQL cutover<span>.</span></h1>
+          <p>
+            Keeping a second database current while the original continued
+            taking writes.
+          </p>
+          <span class="byline"
+            >Tanmoy Santra &nbsp; / &nbsp; PostgreSQL · AWS DMS</span
+          >
+        </div>
+      </div>
+      <div class="reading">
+        <div class="case-body">
+          <section>
+            <h2>Upgrade a copy while production keeps taking writes</h2>
+            <p>
+              Our team needed to move an active RDS database from PostgreSQL 12
+              to 18. We could run the upgrade against a restored snapshot,
+              provided we also captured the writes that arrived after it. We
+              created a logical replication slot before taking the backup so
+              that PostgreSQL would retain the changes arriving while we rebuilt
+              the target.
+            </p>
+          </section>
+          <dl class="case-metrics">
+            <div>
+              <dt>Source</dt>
+              <dd>Capture writes</dd>
+            </div>
+            <div>
+              <dt>Target</dt>
+              <dd>Restore &amp; upgrade</dd>
+            </div>
+            <div>
+              <dt>Cutover</dt>
+              <dd>Reconcile &amp; switch</dd>
+            </div>
+          </dl>
+          <section>
+            <h2>What made the target ready?</h2>
+            <p>
+              AWS DMS replayed the changes against the upgraded database. During
+              validation, one lag reading suggested a backlog even as DMS waited
+              for new events. The reading measured how much history PostgreSQL
+              had to retain. To see how far the consumer had progressed, we
+              checked the position it had acknowledged.
+            </p>
+            <p>
+              We compared row counts and the latest update times on critical
+              tables, checked replication health, then paused writes for the
+              final catch-up. Only then did we point the application at
+              PostgreSQL 18.
+            </p>
+          </section>
+          <p class="case-source">
+            <a
+              href="https://medium.com/@tanmoysantra67/zero-downtime-postgresql-migration-on-aws-rds-4cec93b0acf0"
+              >Read my migration notes and cutover checks</a
+            >
+          </p>
+        </div>
+        <aside class="next">
+          <p class="eyebrow">Next case study</p>
+          <a href="/work/kubernetes-dns/">The lookup behind the timeout</a>
+        </aside>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact-inner">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Get in touch.</h2>
+            <a class="email" href="mailto:tanmoysantra67@gmail.com"
+              >tanmoysantra67@gmail.com</a
+            >
+          </div>
+          <div class="social">
+            <a href="https://www.linkedin.com/in/tanmoy-santra/">LinkedIn</a
+            ><a href="https://github.com/Tanmoy037">GitHub</a
+            ><a href="https://x.com/Tanmoy_d_Rocker">X / Twitter</a
+            ><a href="/resume.pdf">Résumé (PDF)</a>
+          </div>
+        </div>
+        <div class="end">
+          <span>Tanmoy Santra · Bengaluru, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
